@@ -26,7 +26,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${fraunces.variable}`}>
+    <html
+      lang="en"
+      className={`${outfit.variable} ${fraunces.variable}`}
+      data-theme="dark"
+    >
       <body>{children}</body>
     </html>
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import type { Address } from 'viem';
 import {
   connectMetaMaskOnBase,
@@ -20,8 +20,23 @@ export default function UrlCheckApp() {
   const [error, setError] = useState('');
   const [result, setResult] = useState<UrlCheckResult | null>(null);
   const [txHash, setTxHash] = useState<string | null>(null);
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
   const canCheck = useMemo(() => url.trim().length > 0 && !checking, [url, checking]);
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem('url-check-theme');
+    const nextTheme = saved === 'light' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+  }, []);
+
+  function toggleTheme() {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    window.localStorage.setItem('url-check-theme', nextTheme);
+  }
 
   async function handleConnect() {
     setConnecting(true);
@@ -69,14 +84,42 @@ export default function UrlCheckApp() {
         <a className="brand" href="#top">
           URL Check
         </a>
-        <button
-          type="button"
-          className="wallet-btn"
-          onClick={handleConnect}
-          disabled={connecting}
-        >
-          {wallet ? shorten(wallet) : connecting ? 'Connecting…' : 'Connect MetaMask'}
-        </button>
+        <div className="topbar-actions">
+          <button
+            type="button"
+            className="theme-btn"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {theme === 'dark' ? (
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" fill="currentColor" />
+                <path
+                  d="M12 3v2.2M12 18.8V21M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M3 12h2.2M18.8 12H21M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M15.2 3.2A8.8 8.8 0 1 0 20.8 14 7 7 0 0 1 15.2 3.2Z"
+                  fill="currentColor"
+                />
+              </svg>
+            )}
+          </button>
+          <button
+            type="button"
+            className="wallet-btn"
+            onClick={handleConnect}
+            disabled={connecting}
+          >
+            {wallet ? shorten(wallet) : connecting ? 'Connecting…' : 'Connect MetaMask'}
+          </button>
+        </div>
       </header>
 
       <main id="top">
