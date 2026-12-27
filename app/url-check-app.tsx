@@ -45,7 +45,7 @@ export default function UrlCheckApp() {
       const address = await connectMetaMaskOnBase();
       setWallet(address);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not connect MetaMask.');
+      setError(err instanceof Error ? err.message : 'Could not connect your wallet.');
     } finally {
       setConnecting(false);
     }
@@ -117,7 +117,7 @@ export default function UrlCheckApp() {
             onClick={handleConnect}
             disabled={connecting}
           >
-            {wallet ? shorten(wallet) : connecting ? 'Connecting…' : 'Connect MetaMask'}
+            {wallet ? shorten(wallet) : connecting ? 'Connecting…' : 'Connect your wallet'}
           </button>
         </div>
       </header>
@@ -137,7 +137,7 @@ export default function UrlCheckApp() {
           <div className="panel-copy">
             <h2 id="demo-heading">Try a check</h2>
             <p>
-              Connect MetaMask on Base, paste a URL, and pay from the browser.
+              Connect your wallet on Base, paste a URL, and pay from the browser.
               The same x402 flow agents use on <code>POST /api/url-check</code>.
             </p>
           </div>
@@ -161,7 +161,7 @@ export default function UrlCheckApp() {
             <p className="hint">
               {wallet
                 ? `Wallet ${shorten(wallet)} is ready on Base.`
-                : 'Connect MetaMask first, or submit and the page will ask you to connect.'}
+                : 'Connect your wallet first, or submit and the page will ask you to connect.'}
             </p>
           </form>
 
@@ -283,7 +283,7 @@ export default function UrlCheckApp() {
           <details>
             <summary>Which network do I need?</summary>
             <p>
-              Payments settle on Base. Connect MetaMask, switch to Base, and
+              Payments settle on Base. Connect your wallet, switch to Base, and
               keep a little USDC in that wallet before you run a check.
             </p>
           </details>
