@@ -117,7 +117,7 @@ export default function UrlCheckApp() {
             onClick={handleConnect}
             disabled={connecting}
           >
-            {wallet ? shorten(wallet) : connecting ? 'Connecting…' : 'Connect your wallet'}
+            {wallet ? shorten(wallet) : connecting ? 'Connecting…' : 'Connect Web3 wallet on Base'}
           </button>
         </div>
       </header>
@@ -296,9 +296,9 @@ export default function UrlCheckApp() {
           <a href="mailto:support@url-check.example">support@url-check.example</a>
         </p>
         <p>
-          AgentCash registry:{' '}
-          <a href="https://agentcash.dev/registry/url-check">
-            listing placeholder
+          AgentCash:{' '}
+          <a href="https://agentcash.dev" target="_blank" rel="noreferrer">
+            agentcash.dev
           </a>
         </p>
       </footer>

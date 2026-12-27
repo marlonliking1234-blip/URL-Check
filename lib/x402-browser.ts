@@ -48,7 +48,7 @@ export type PaidCheckResponse = {
 
 function getEthereum() {
   if (typeof window === 'undefined' || !window.ethereum) {
-    throw new Error('No wallet found. Install a Base-compatible wallet to pay.');
+    throw new Error('Web3 wallet is not installed. Install it to pay on Base.');
   }
   return window.ethereum;
 }
