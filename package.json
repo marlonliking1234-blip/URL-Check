@@ -18,6 +18,12 @@
     "viem": "^2.54.6",
     "zod": "^4.3.6"
   },
+  "overrides": {
+    "@x402/core": "2.17.0",
+    "@x402/evm": "2.17.0",
+    "@x402/extensions": "2.17.0",
+    "@x402/svm": "2.17.0"
+  },
   "devDependencies": {
     "@types/node": "^22.10.5",
     "@types/react": "^19.2.17",

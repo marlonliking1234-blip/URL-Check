@@ -4,6 +4,17 @@ import { createRouterFromEnv, type RouterPlugin } from '@agentcash/router';
 export const OPERATOR_PAYEE_ADDRESS =
   '0x1fdc68e8ba4e1dc3c573bb23bdb2dea923847939';
 
+// Public origin used as the 402 realm and OpenAPI server URL.
+const PRODUCTION_ORIGIN = 'https://url-check-beta.vercel.app';
+
+function resolveOrigin() {
+  if (process.env.BASE_URL) return process.env.BASE_URL.replace(/\/+$/, '');
+  if (process.env.NODE_ENV === 'production') return PRODUCTION_ORIGIN;
+  return 'http://localhost:3002';
+}
+
+process.env.BASE_URL = resolveOrigin();
+
 const loggingPlugin: RouterPlugin = {
   onAlert(_ctx, alert) {
     if (process.env.NODE_ENV === 'development') return;
